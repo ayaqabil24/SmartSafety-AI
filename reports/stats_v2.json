@@ -1,0 +1,295 @@
+{
+  "all_all": {
+    "images": 3104,
+    "boxes": 13476,
+    "classes": [
+      7707,
+      3631,
+      2138
+    ],
+    "absent": [
+      0,
+      1434,
+      2038
+    ],
+    "negatives": 1100,
+    "groups": 275
+  },
+  "all_train": {
+    "images": 2129,
+    "boxes": 9195,
+    "classes": [
+      5445,
+      2701,
+      1049
+    ],
+    "absent": [
+      0,
+      929,
+      1627
+    ],
+    "negatives": 860,
+    "groups": 168
+  },
+  "all_val": {
+    "images": 526,
+    "boxes": 2391,
+    "classes": [
+      1320,
+      423,
+      648
+    ],
+    "absent": [
+      0,
+      315,
+      174
+    ],
+    "negatives": 71,
+    "groups": 52
+  },
+  "all_test": {
+    "images": 449,
+    "boxes": 1890,
+    "classes": [
+      942,
+      507,
+      441
+    ],
+    "absent": [
+      0,
+      190,
+      237
+    ],
+    "negatives": 169,
+    "groups": 55
+  },
+  "PPE_all": {
+    "images": 2198,
+    "boxes": 10514,
+    "classes": [
+      5855,
+      2897,
+      1762
+    ],
+    "absent": [
+      0,
+      945,
+      1320
+    ],
+    "negatives": 667,
+    "groups": 5
+  },
+  "PPE_train": {
+    "images": 1482,
+    "boxes": 7116,
+    "classes": [
+      4153,
+      2183,
+      780
+    ],
+    "absent": [
+      0,
+      606,
+      1126
+    ],
+    "negatives": 577,
+    "groups": 2
+  },
+  "PPE_val": {
+    "images": 419,
+    "boxes": 1967,
+    "classes": [
+      1053,
+      318,
+      596
+    ],
+    "absent": [
+      0,
+      242,
+      88
+    ],
+    "negatives": 5,
+    "groups": 1
+  },
+  "PPE_test": {
+    "images": 297,
+    "boxes": 1431,
+    "classes": [
+      649,
+      396,
+      386
+    ],
+    "absent": [
+      0,
+      97,
+      106
+    ],
+    "negatives": 85,
+    "groups": 2
+  },
+  "SH17_all": {
+    "images": 906,
+    "boxes": 2962,
+    "classes": [
+      1852,
+      734,
+      376
+    ],
+    "absent": [
+      0,
+      489,
+      718
+    ],
+    "negatives": 433,
+    "groups": 270
+  },
+  "SH17_train": {
+    "images": 647,
+    "boxes": 2079,
+    "classes": [
+      1292,
+      518,
+      269
+    ],
+    "absent": [
+      0,
+      323,
+      501
+    ],
+    "negatives": 283,
+    "groups": 166
+  },
+  "SH17_val": {
+    "images": 107,
+    "boxes": 424,
+    "classes": [
+      267,
+      105,
+      52
+    ],
+    "absent": [
+      0,
+      73,
+      86
+    ],
+    "negatives": 66,
+    "groups": 51
+  },
+  "SH17_test": {
+    "images": 152,
+    "boxes": 459,
+    "classes": [
+      293,
+      111,
+      55
+    ],
+    "absent": [
+      0,
+      93,
+      131
+    ],
+    "negatives": 84,
+    "groups": 53
+  },
+  "person_area_pct": {
+    "p10_p50_p90": [
+      0.4277343749999999,
+      6.426870588430769,
+      32.23828125000001
+    ],
+    "histogram": [
+      202,
+      1186,
+      2026,
+      2652,
+      1641
+    ]
+  },
+  "helmet_area_pct": {
+    "p10_p50_p90": [
+      0.03515625000000001,
+      0.5166015624999999,
+      3.4213867187500004
+    ],
+    "histogram": [
+      704,
+      1688,
+      1042,
+      192,
+      5
+    ]
+  },
+  "vest_area_pct": {
+    "p10_p50_p90": [
+      0.15255341532021643,
+      3.6312255859375,
+      15.711889648437499
+    ],
+    "histogram": [
+      167,
+      346,
+      755,
+      756,
+      114
+    ]
+  },
+  "PPE_excluded": {
+    "V1_match": 72,
+    "isolated_ppe": 102,
+    "family_excluded": 1364,
+    "near": 266,
+    "no_person": 13,
+    "cross_family": 36,
+    "same_name": 6,
+    "subpixel": 3
+  },
+  "PPE_raw": {
+    "images": 4060,
+    "classes": {
+      "0": 5128,
+      "4": 3698,
+      "3": 10255,
+      "2": 6074,
+      "1": 4909
+    },
+    "duplicates": 0,
+    "rounded": 0,
+    "bad": 0,
+    "duplicate_boxes": 0
+  },
+  "SH17_excluded": {
+    "isolated_ppe": 29,
+    "cross_family": 16,
+    "near": 3,
+    "subpixel": 1
+  },
+  "SH17_raw": {
+    "images": 955,
+    "classes": {
+      "11": 991,
+      "14": 1122,
+      "15": 169,
+      "10": 900,
+      "0": 2110,
+      "7": 1427,
+      "12": 1690,
+      "3": 894,
+      "1": 920,
+      "9": 1537,
+      "16": 519,
+      "2": 42,
+      "8": 222,
+      "6": 112,
+      "5": 197,
+      "4": 83,
+      "13": 22
+    },
+    "duplicates": 0,
+    "rounded": 229,
+    "bad": 0,
+    "duplicate_boxes": 0
+  },
+  "sha_repeated": 0,
+  "group_overlaps": 0,
+  "min_inter_split": 14
+}

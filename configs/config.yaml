@@ -1,0 +1,96 @@
+# SmartSafety AI - Configuration centrale
+# Reference unique pour les chemins, le pretraitement, le modele et la conformite.
+
+project:
+  name: "SmartSafety AI"
+  subtitle: "Intelligent PPE Detection & Compliance Monitoring"
+  version: "2.0.0"
+  step: 7
+  language: "fr"
+
+# Chemins relatifs a la racine du projet
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  data_samples: "data/samples"
+  models: "models"
+  artifacts: "artifacts"
+  diagnostics: "artifacts/diagnostics"
+  reports: "reports"
+  database: "artifacts/history.sqlite"
+
+# Phase 1 du pipeline pedagogique : pretraitement
+preprocessing:
+  image_size: 416            # redimensionnement impose par le cahier des charges (416 x 416)
+  channels: 3
+  resize_mode: "letterbox"   # conserve le ratio ; compatible stride YOLO
+  stride: 32
+  interpolation: "linear"
+  normalize: true            # pixels [0, 255] -> [0, 1]
+
+# Phase 2/3 : extraction de caracteristiques et modele
+model:
+  name: "yolov8n"            # YOLOv8-nano
+  weights: "yolov8n.pt"      # poids COCO pre-entraine (telecharges a l'etape 4/5, pas avant)
+  framework: "ultralytics"
+  device: "cpu"              # inference locale sur CPU (pas de GPU NVIDIA)
+  image_size: 416
+  conf_threshold: 0.25
+  iou_threshold: 0.70
+  checkpoint: models/best.pt
+
+# Classes cibles du projet (ordre officiel YOLO, 0-indexe)
+classes:
+  - "person"
+  - "helmet"
+  - "vest"
+
+labels_fr:
+  person: "Personne"
+  helmet: "Casque"
+  vest: "Gilet"
+
+# Reglages d'entrainement (les runs lourds seront executes sur Google Colab T4)
+training:
+  epochs: 100
+  batch: "VRAM"
+  image_size: 416
+  optimizer: "AdamW"
+  patience: 10
+  seed: 42
+  workers: 2
+  device: 0
+  note: "Colab T4 uniquement. Voir configs/yolov8n_v2.yaml."
+
+# Phase 4 : evaluation scientifique
+evaluation:
+  split: "test"
+  conf_threshold: 0.25
+  iou_threshold: 0.5
+  metrics:
+    - "precision"
+    - "recall"
+    - "mAP50"
+    - "mAP50-95"
+
+# Moteur de conformite (etape 7)
+compliance:
+  helmet_required: true
+  vest_required: true
+  association_rule: "relative_position_and_coverage"
+  min_coverage: {helmet: 0.45, vest: 0.70}
+
+api:
+  host: "127.0.0.1"
+  port: 18416
+
+ui:
+  title: "SmartSafety AI"
+  theme: "industrial"
+  colors:
+    primary: "#FFC107"      # jaune securite
+    background: "#0A0A0A"   # noir industriel
+    surface: "#161616"
+    text: "#FFFFFF"         # blanc
+
+

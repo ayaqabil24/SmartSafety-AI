@@ -1,0 +1,45 @@
+# SmartSafety AI - Dependances Python (Python 3.11)
+# Toutes les versions sont epinglees et verifiees sur CPU (Windows 11, sans GPU NVIDIA).
+#
+# Installation recommandee (PyTorch CPU uniquement, evite ~2,5 Go de CUDA) :
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.16.0 torchvision==0.29.2
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# --- Deep Learning (build CPU) ---
+torch==2.16.0
+torchvision==0.29.2
+
+# --- Detection d'objets ---
+ultralytics==8.4.250
+
+# --- Vision par ordinateur / calcul scientifique ---
+opencv-python==4.12.0.88
+numpy==2.2.6
+Pillow==13.0.0
+
+# --- Donnees ---
+pandas==2.3.3
+
+# --- API ---
+fastapi==0.168.3
+uvicorn==0.58.0
+pydantic==2.14.4
+python-multipart==0.0.37
+
+# --- Interface / visualisation ---
+streamlit==1.68.0
+plotly==6.9.0
+
+# --- Configuration / utilitaires ---
+PyYAML==6.0.3
+requests==2.34.2
+psutil==7.2.2
+
+# --- Tests ---
+pytest==9.2.0
+
+# Évaluation, tests HTTP et vidéo
+matplotlib==3.10.8
+httpx==0.28.1
+imageio-ffmpeg==0.6.0

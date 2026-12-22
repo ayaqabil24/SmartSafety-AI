@@ -1,0 +1,199 @@
+# Catalogue des sources de datasets verifiees le 2026-12-20 (etape 1).
+# Aucune donnee n'a ete telechargee a cette etape : seules les metadonnees
+# publiques (API Kaggle, API Harvard Dataverse, README GitHub, pages descriptives)
+# ont ete consultees. Les classes listees sont celles declarees par ces sources.
+
+verified_on: "2026-12-20"
+
+# Verification de l'adequation au besoin : detecter personne + casque + gilet.
+assessment:
+  suggested_dataset: "hard_hat_workers_roboflow"
+  suggested_dataset_classes: ["head", "helmet", "person"]
+  covers_person: true
+  covers_helmet: true
+  covers_vest: false
+  conclusion: >-
+    Le Hard Hat Workers (dataset suggere) annote les personnes et les casques
+    (classe "helmet") ainsi que les tetes non protegees (classe "head"), mais
+    ne contient AUCUNE annotation de gilet. Il ne permet donc pas a lui seul
+    de couvrir la classe "vest" exigee par le projet.
+  options:
+    - id: "option_a"
+      title: "Hard Hat Workers seul (perimetre reduit)"
+      detail: "Conformite casque uniquement ; la conformite gilet serait non evaluable."
+    - id: "option_b"
+      title: "Hard Hat Workers + Construction Site Safety (recommande a etudier a l'etape 2)"
+      detail: >-
+        Hard Hat Workers (CC0, personne/casque/tete) et Construction Site Safety
+        (CC BY 4.0, 10 classes dont Person, Hardhat, Safety Vest, NO-Hardhat,
+        NO-Safety Vest) permettent de couvrir personne + casque + gilet, avec
+        possibilite de remapper vers 3 classes. Necessite une attribution CC BY 4.0.
+    - id: "option_c"
+      title: "HardHat-Vest Dataset v3 (Helmet, Vest, Head)"
+      detail: >-
+        Compilation CC0 de 23 673 images avec casque, gilet et tete, mais sans
+        classe "person" et avec des sources multiples (heterogeneite a auditer).
+
+sources:
+  - id: "hard_hat_workers_roboflow"
+    name: "Hard Hat Workers (Roboflow Universe, projet joseph-nelson, version v2 raw)"
+    url: "https://universe.roboflow.com/joseph-nelson/hard-hat-workers/dataset/2"
+    origin: >-
+      Xie Liangbin (2019), "Hardhat", Harvard Dataverse, doi:10.7910/DVN/7CBGOS
+      (Northeastern University - China). Diffuse par Roboflow Universe.
+    license: "Public Domain (CC0 1.0)"
+    annotation_format: "YOLO (.txt) + data.yaml (version v2 raw, split 75/25)"
+    size_mb: 243.3
+    size_note: "Poids de l'export YOLO hebaomer/hard-hat-workers (miroir Kaggle)"
+    images_reported: "~7 040 images (Roboflow Universe)"
+    classes: ["head", "helmet", "person"]
+    provides: ["person", "helmet", "head"]
+    missing_for_project: ["vest"]
+    kaggle_mirror: "hebaomer/hard-hat-workers"
+    evidence: >-
+      data.yaml du miroir Kaggle (nc: 3, names: ['head', 'helmet', 'person']) et
+      README.dataset.txt indiquant la source Harvard Dataverse.
+    recommended_role: "dataset principal (sujet suggere) pour personne + casque"
+
+  - id: "hardhat_dataverse_original"
+    name: "Hardhat (archive originale Harvard Dataverse)"
+    url: "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/7CBGOS"
+    origin: "Xie Liangbin, 2019, Harvard Dataverse, V1"
+    license: "CC0 1.0"
+    annotation_format: "Archive Hardhat.rar (contenu exact a auditer a l'etape 2)"
+    size_mb: 268.4
+    size_note: "Fichier unique Hardhat.rar (268 420 501 octets, API Dataverse)"
+    images_reported: "non verifie (archive non telechargee)"
+    classes: ["head", "helmet", "person"]
+    classes_note: >-
+      Classes confirmees via les exports derives (Roboflow data.yaml, Kaggle) ;
+      l'archive source n'a pas ete ouverte a l'etape 1.
+    evidence: >-
+      API Harvard Dataverse : titre "Hardhat", licence CC0 1.0, fichier unique
+      Hardhat.rar (268 420 501 octets) ; filiation confirmee par le
+      README.dataset.txt de l'export Roboflow (DOI cite en source).
+    provides: ["person", "helmet", "head"]
+    missing_for_project: ["vest"]
+    recommended_role: "source primaire de reference (CC0) - necessite un decompresseur RAR"
+
+  - id: "safety_helmet_detection_kaggle"
+    name: "Safety Helmet Detection (miroir Kaggle du Hard Hat Workers)"
+    url: "https://www.kaggle.com/datasets/andrewmvd/hard-hat-detection"
+    origin: "MakeML - Hard Hat Dataset (hard-hat-workers)"
+    license: "Public Domain (CC0 1.0)"
+    annotation_format: "PASCAL VOC (.xml, dossier annotations/)"
+    size_mb: 1314.2
+    images_reported: "5 000 images (description Kaggle)"
+    classes: ["Helmet", "Person", "Head"]
+    provides: ["person", "helmet", "head"]
+    missing_for_project: ["vest"]
+    evidence: "Description Kaggle (3 classes: Helmet, Person, Head) + listing API (annotations/*.xml)."
+    recommended_role: "alternative VOC du dataset suggere (plus volumineuse)"
+
+  - id: "construction_site_safety"
+    name: "Construction Site Safety Image Dataset (Roboflow Universe Projects)"
+    url: "https://universe.roboflow.com/roboflow-universe-projects/construction-site-safety"
+    mirror_url: "https://www.kaggle.com/datasets/snehilsanyal/construction-site-safety-image-dataset-roboflow"
+    origin: "Roboflow Universe Projects (2023)"
+    license: "CC BY 4.0 (attribution obligatoire)"
+    annotation_format: "YOLO (.txt), splits train/valid/test + metadata.csv"
+    size_mb: 216.0
+    images_reported: "non verifie sur la page (metadata.csv a auditer a l'etape 2)"
+    classes:
+      - "Hardhat"
+      - "Mask"
+      - "NO-Hardhat"
+      - "NO-Mask"
+      - "NO-Safety Vest"
+      - "Person"
+      - "Safety Cone"
+      - "Safety Vest"
+      - "machinery"
+      - "vehicle"
+    provides: ["person", "helmet", "vest", "no-helmet", "no-vest"]
+    missing_for_project: []
+    evidence: >-
+      Description Kaggle (miroir) : 10 classes, YOLO format, CC BY 4.0, avec la
+      carte des classes {0: Hardhat, 1: Mask, 2: NO-Hardhat, 3: NO-Mask,
+      4: NO-Safety Vest, 5: Person, 6: Safety Cone, 7: Safety Vest,
+      8: machinery, 9: vehicle}.
+    recommended_role: >-
+      source complementaire recommandee pour la classe gilet et les classes
+      negatives explicites ; remappage 10 classes -> 3 classes a definir.
+
+  - id: "hardhat_vest_v3"
+    name: "HardHat-Vest Dataset v3"
+    url: "https://www.kaggle.com/datasets/muhammetzahitaydn/hardhat-vest-dataset-v3"
+    origin: >-
+      Muhammet Zahit Aydin (2023) - compilation : Hardhat Dataverse, Hard Hat
+      Workers Roboflow, Safety Helmet Detection Kaggle, autres datasets Kaggle
+      et projets Roboflow personnels.
+    license: "CC0 1.0"
+    annotation_format: "YOLO (.txt), images 640x640"
+    size_mb: 4517.3
+    images_reported: "23 673 images (train 78%, test 11%, val 11%)"
+    classes: ["Helmet", "Vest", "Head"]
+    classes_instances:
+      Helmet: 57860
+      Vest: 10024
+      Head: 124826
+    provides: ["helmet", "vest", "head"]
+    missing_for_project: ["person"]
+    evidence: "Description Kaggle : tableau d'instances Helmet/Vest/Head et liste de sources."
+    recommended_role: "source complementaire gilet (attention : pas de classe person, compilation multi-sources)"
+
+  - id: "shwd"
+    name: "SHWD - Safety Helmet Wearing Dataset"
+    url: "https://github.com/njvisionpower/Safety-Helmet-Wearing-Dataset"
+    origin: "njvisionpower (GitHub) ; objets negatifs partiellement issus de SCUT-HEAD"
+    license: "Non precisee dans le README (a verifier avant usage)"
+    annotation_format: "PASCAL VOC (.xml)"
+    size_mb: null
+    images_reported: "7 581 images ; 9 044 casques (positifs) et 111 514 tetes nues (negatifs)"
+    classes: ["hat", "person"]
+    classes_note: >-
+      "hat" = casque porte (positif) ; "person" = tete SANS casque (negatif),
+      selon le README. Semantique differente de "person" au sens personne entiere.
+    provides: ["helmet", "no-helmet"]
+    missing_for_project: ["person_entiere", "vest"]
+    evidence: "README GitHub (introduction et section How to use dataset)."
+    recommended_role: "alternative casque uniquement ; semantique des classes a remapper avec prudence"
+
+  - id: "sh17"
+    name: "SH17 Dataset for PPE Detection"
+    url: "https://www.kaggle.com/datasets/mugheesahmad/sh17-dataset-for-ppe-detection"
+    origin: "Hafiz Mughees Ahmad & Afshin Rahimi (2024), images Pexels"
+    license: "CC BY-NC-SA 4.0 (usage non commercial)"
+    annotation_format: "YOLO (.txt) + VOC (voc_labels/)"
+    size_mb: 14096.3
+    images_reported: "8 099 images"
+    classes:
+      - "Person"
+      - "Head"
+      - "Face"
+      - "Glasses"
+      - "Face-mask-medical"
+      - "Face-guard"
+      - "Ear"
+      - "Earmuffs"
+      - "Hands"
+      - "Gloves"
+      - "Foot"
+      - "Shoes"
+      - "Safety-vest"
+      - "Tools"
+      - "Helmet"
+      - "Medical-suit"
+      - "Safety-suit"
+    provides: ["person", "helmet", "vest"]
+    missing_for_project: []
+    evidence: "Description Kaggle (liste des 17 classes, 8 099 images, YOLO + VOC)."
+    recommended_role: "alternative riche mais tres volumineuse (14,1 Go) et licence non commerciale"
+
+selection_step_3:
+  source: construction_site_safety
+  version: 28
+  raw_sha256: f1acf02c7116a09cdbb2b3ace1ee9b597977c0eb0bd0025e8949f81091fb2a3d
+  mapping: {5: 0, 0: 1, 7: 2}
+  merged: false
+  report: reports/ETAPE_02_DATASET.md

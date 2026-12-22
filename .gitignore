@@ -1,0 +1,73 @@
+# --- Environnements virtuels ---
+.venv/
+venv/
+env/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# --- Secrets / configuration locale ---
+.env
+.env.*
+*.local
+
+# --- Donnees volumineuses : jamais versionnees, telechargement via script dedie ---
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/samples/*
+!data/samples/.gitkeep
+
+# --- Poids de modeles et sorties d'entrainement ---
+models/*
+!models/.gitkeep
+*.pt
+*.onnx
+*.engine
+*.tflite
+runs/
+wandb/
+
+# --- Artefacts generes (rapports JSON, base SQLite, logs...) ---
+artifacts/*
+!artifacts/.gitkeep
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --- Divers ---
+*.log
+
+# Jeux, extraits, identifiants de provenance, captures et exécutions privés
+data/processed_v2/
+reports/figures/
+reports/*.jsonl
+reports/captures/
+reports/private/
+*.sqlite*
+*.db
+*.zip
+*.npz
+*.mp4
+*.avi
+*.mov
+*.webm
+*.pem
+*.key
+**/*credentials*.json
+**/*token*.json
+.streamlit/secrets.toml
+
+FINAL_DELIVERY/
