@@ -67,3 +67,16 @@ Usage académique non commercial. PPE sous CC BY 4.0 et SH17 sous CC BY-NC-SA 4.
 Le modèle retenu à l’époque 29 a atteint 80,34 % de mAP50 et 48,53 % de mAP50–95 sur les 449 vues du test. Pour person, l’AP50–95 a reculé de 63,06 % à 55,09 % après adaptation. Le rappel des gilets sur SH17 atteint seulement 23,64 % au seuil de 0,25. Une revue humaine reste indispensable.
 
 [Validation de l’application](reports/ETAPE_07_APPLICATION.md) · [Audit du sujet 17](reports/AUDIT_SUJET_17.md)
+
+
+## Flux de traitement et vérification
+
+```mermaid
+flowchart LR
+  Streamlit --> CPU[Inférence YOLOv8n]
+  FastAPI --> CPU
+  CPU --> A[Association des équipements aux personnes]
+  A --> B[Agrégats SQLite]
+```
+
+Pour comparer une nouvelle analyse aux mesures de référence, conserver le seuil de confiance de 25 % et le même checkpoint. Les associations restent à vérifier par un opérateur.
